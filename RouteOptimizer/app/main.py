@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from app.config import settings
 from app.api.osrm_routes import router as osrm_router
+from app.api.optimization_routes import router as optimization_router
 
 
 app = FastAPI(
@@ -11,7 +12,7 @@ app = FastAPI(
 
 
 app.include_router(osrm_router)
-
+app.include_router(optimization_router)
 
 @app.get("/health")
 async def health_check():
