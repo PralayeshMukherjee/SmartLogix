@@ -52,6 +52,39 @@ class OSRMService:
             "distance_meters": route["distance"],
             "duration_seconds": route["duration"]
         }
+    async def get_distance_matrix(self, coordinates: list[tuple[float, float]]):
+
+        if len(coordinates) < 2:
+            raise ValueError("At least two coordinates are required")
+
+        coordinate_string = ";".join(
+            f"{longitude},{latitude}"
+            for latitude, longitude in coordinates
+        )
+
+        url = (
+            f"{self.base_url}/table/v1/"
+            f"{self.profile}/{coordinate_string}"
+        )
+
+        params = {
+            "annotations": "distance,duration"
+        }
+
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            response = await client.get(url, params=params)
+            response.raise_for_status()
+            result = response.json()
+
+        if result.get("code") != "Ok":
+            raise ValueError(
+                result.get("message", "Unable to generate distance matrix")
+            )
+
+        return {
+            "distances_meters": result["distances"],
+            "durations_seconds": result["durations"]
+        }
 
 
 osrm_service = OSRMService()

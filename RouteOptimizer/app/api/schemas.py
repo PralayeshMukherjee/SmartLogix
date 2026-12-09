@@ -15,3 +15,7 @@ class RouteResponse(BaseModel):
     distance_km: float
     duration_seconds: float
     duration_minutes: float
+
+class DistanceMatrixResponse(BaseModel):
+    distances_meters: list[list[float | None]]
+    durations_seconds: list[list[float | None]]
