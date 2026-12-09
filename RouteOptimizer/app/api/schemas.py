@@ -19,3 +19,11 @@ class RouteResponse(BaseModel):
 class DistanceMatrixResponse(BaseModel):
     distances_meters: list[list[float | None]]
     durations_seconds: list[list[float | None]]
+
+class TSPOptimizationResponse(BaseModel):
+    route_indices: list[int]
+    ordered_coordinates: list[Coordinate]
+    total_distance_meters: float
+    total_distance_km: float
+    total_duration_seconds: float
+    total_duration_minutes: float
