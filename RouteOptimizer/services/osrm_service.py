@@ -13,6 +13,9 @@ class OSRMService:
 
     async def get_route(self, coordinates: list[tuple[float, float]]):
 
+        if len(coordinates) < 2:
+            raise ValueError("At least two coordinates are required")
+
         coordinate_string = ";".join(
             f"{longitude},{latitude}"
             for latitude, longitude in coordinates
@@ -32,19 +35,18 @@ class OSRMService:
             timeout=self.timeout
         ) as client:
 
-            response = await client.get(
-                url,
-                params=params
-            )
-
+            response = await client.get(url, params=params)
             response.raise_for_status()
-
             result = response.json()
 
-        if result.get("code") != "Ok":
-            raise ValueError("Unable to calculate road route")
+        routes = result.get("routes", [])
 
-        route = result["routes"][0]
+        if result.get("code") != "Ok" or not routes:
+            raise ValueError(
+                result.get("message", "Unable to calculate road route")
+            )
+
+        route = routes[0]
 
         return {
             "distance_meters": route["distance"],
