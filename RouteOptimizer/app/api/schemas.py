@@ -3,6 +3,17 @@ from pydantic import BaseModel, Field
 from typing import List, Tuple
 
 
+class RouteRequest(BaseModel):
+    coordinates: List[Tuple[float, float]]
+
+
+class RouteResponse(BaseModel):
+    distance_meters: float
+    distance_km: float
+    duration_seconds: float
+    duration_minutes: float
+
+
 class DynamicDelivery(BaseModel):
     delivery_id: str
     latitude: float

@@ -7,7 +7,6 @@ from app.api.schemas import RouteRequest, RouteResponse
 
 from services.osrm_service import osrm_service
 from app.api.schemas import DistanceMatrixResponse
-from app.api.schemas import RouteRequest, RouteResponse
 
 
 router = APIRouter(
