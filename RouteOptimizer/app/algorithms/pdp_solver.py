@@ -30,7 +30,7 @@ class PDPSolver:
         if demands[0] != 0:
             raise ValueError("Warehouse demand must be zero")
 
-        if any(demand < 0 for demand in vehicle_capacities):
+        if any(capacity <= 0 for capacity in vehicle_capacities):
             raise ValueError("Invalid vehicle capacity")
 
         if any(
