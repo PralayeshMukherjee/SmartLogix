@@ -7,7 +7,7 @@ from app.api.schemas import (
     DynamicRouteResponse
 )
 
-from services.dynamic_route_service import (
+from app.services.dynamic_route_service import (
     build_dynamic_distance_matrix
 )
 

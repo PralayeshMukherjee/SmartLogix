@@ -1,6 +1,6 @@
 
 from app.api.schemas import DynamicRouteRequest
-from services.osrm_service import osrm_service
+from app.services.osrm_service import osrm_service
 
 
 async def build_dynamic_distance_matrix(request: DynamicRouteRequest):
