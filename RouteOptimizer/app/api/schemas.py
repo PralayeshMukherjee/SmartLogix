@@ -108,3 +108,95 @@ class CVRPOptimizationResponse(BaseModel):
     routes: List[CVRPRouteResponse]
     total_distance_meters: float
     total_distance_km: float
+
+
+
+# VRPTW schemas
+
+class VRPTWVehicle(BaseModel):
+    vehicle_id: str
+    capacity: int = Field(gt=0)
+    start_time: int = Field(ge=0)
+    end_time: int = Field(gt=0)
+
+
+class VRPTWDelivery(BaseModel):
+    delivery_id: str
+    latitude: float
+    longitude: float
+    demand: int = Field(gt=0)
+    earliest_time: int = Field(ge=0)
+    latest_time: int = Field(gt=0)
+
+
+class VRPTWRequest(BaseModel):
+    depot: Coordinate
+    depot_time_window: Tuple[int, int]
+    vehicles: List[VRPTWVehicle]
+    deliveries: List[VRPTWDelivery]
+
+
+class VRPTWStopResponse(BaseModel):
+    location_index: int
+    arrival_time_seconds: int
+
+
+class VRPTWRouteResponse(BaseModel):
+    vehicle_id: str
+    delivery_ids: List[str]
+    route_coordinates: List[Coordinate]
+    stops: List[VRPTWStopResponse]
+    total_load: int
+    total_duration_seconds: int
+
+
+class VRPTWOptimizationResponse(BaseModel):
+    routes: List[VRPTWRouteResponse]
+    total_duration_seconds: int
+
+
+
+# PDP schemas
+
+class PDPVehicle(BaseModel):
+    vehicle_id: str
+    capacity: int = Field(gt=0)
+
+
+class PDPLocation(BaseModel):
+    location_id: str
+    latitude: float
+    longitude: float
+
+
+class PDPPair(BaseModel):
+    pickup: PDPLocation
+    delivery: PDPLocation
+    demand: int = Field(gt=0)
+
+
+class PDPRequest(BaseModel):
+    depot: Coordinate
+    vehicles: List[PDPVehicle]
+    pickup_delivery_pairs: List[PDPPair]
+
+
+class PDPStopResponse(BaseModel):
+    location_index: int
+    load_before_visit: int
+
+
+class PDPRouteResponse(BaseModel):
+    vehicle_id: str
+    pickup_delivery_ids: List[str]
+    route_coordinates: List[Coordinate]
+    stops: List[PDPStopResponse]
+    final_load: int
+    total_distance_meters: float
+    total_distance_km: float
+
+
+class PDPOptimizationResponse(BaseModel):
+    routes: List[PDPRouteResponse]
+    total_distance_meters: float
+    total_distance_km: float
