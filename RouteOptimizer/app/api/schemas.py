@@ -1,29 +1,38 @@
+
 from pydantic import BaseModel, Field
+from typing import List, Tuple
 
 
-class Coordinate(BaseModel):
-    latitude: float = Field(ge=-90, le=90)
-    longitude: float = Field(ge=-180, le=180)
+class DynamicDelivery(BaseModel):
+    delivery_id: str
+    latitude: float
+    longitude: float
+    demand: int = Field(gt=0)
 
 
-class RouteRequest(BaseModel):
-    coordinates: list[Coordinate] = Field(min_length=2)
+class DynamicVehicle(BaseModel):
+    vehicle_id: str
+    current_latitude: float
+    current_longitude: float
+    remaining_capacity: int = Field(ge=0)
+    available: bool = True
 
 
-class RouteResponse(BaseModel):
-    distance_meters: float
-    distance_km: float
-    duration_seconds: float
-    duration_minutes: float
+class DynamicRouteRequest(BaseModel):
+    vehicles: List[DynamicVehicle]
+    pending_deliveries: List[DynamicDelivery]
+    depot: Tuple[float, float]
 
-class DistanceMatrixResponse(BaseModel):
-    distances_meters: list[list[float | None]]
-    durations_seconds: list[list[float | None]]
 
-class TSPOptimizationResponse(BaseModel):
-    route_indices: list[int]
-    ordered_coordinates: list[Coordinate]
+class DynamicRouteResponse(BaseModel):
+    vehicle_id: str
+    delivery_ids: List[str]
+    route_coordinates: List[Tuple[float, float]]
     total_distance_meters: float
-    total_distance_km: float
     total_duration_seconds: float
-    total_duration_minutes: float
+
+
+class DynamicOptimizationResponse(BaseModel):
+    routes: List[DynamicRouteResponse]
+    total_distance_meters: float
+    total_duration_seconds: float
