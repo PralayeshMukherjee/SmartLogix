@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from app.config import settings
 from app.api.osrm_routes import router as osrm_router
 from app.api.optimization_routes import router as optimization_router
+from app.api.dynamic_routes import router as dynamic_router
 
 
 app = FastAPI(
