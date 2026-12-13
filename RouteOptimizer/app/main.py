@@ -14,6 +14,7 @@ app = FastAPI(
 
 app.include_router(osrm_router)
 app.include_router(optimization_router)
+app.include_router(dynamic_router)
 
 @app.get("/health")
 async def health_check():
