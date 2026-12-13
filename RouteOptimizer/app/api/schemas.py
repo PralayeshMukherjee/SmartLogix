@@ -72,3 +72,39 @@ class DynamicOptimizationResponse(BaseModel):
     routes: List[DynamicRouteResponse]
     total_distance_meters: float
     total_duration_seconds: float
+
+
+
+# CVRP schemas
+
+class CVRPVehicle(BaseModel):
+    vehicle_id: str
+    capacity: int = Field(gt=0)
+
+
+class CVRPDelivery(BaseModel):
+    delivery_id: str
+    latitude: float
+    longitude: float
+    demand: int = Field(gt=0)
+
+
+class CVRPRequest(BaseModel):
+    depot: Coordinate
+    vehicles: List[CVRPVehicle]
+    deliveries: List[CVRPDelivery]
+
+
+class CVRPRouteResponse(BaseModel):
+    vehicle_id: str
+    delivery_ids: List[str]
+    route_coordinates: List[Coordinate]
+    total_load: int
+    total_distance_meters: float
+    total_distance_km: float
+
+
+class CVRPOptimizationResponse(BaseModel):
+    routes: List[CVRPRouteResponse]
+    total_distance_meters: float
+    total_distance_km: float
