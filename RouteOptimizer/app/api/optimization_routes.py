@@ -3,7 +3,7 @@ import httpx
 from fastapi import APIRouter, HTTPException
 
 from app.api.schemas import RouteRequest, TSPOptimizationResponse
-from services.osrm_service import osrm_service
+from app.services.osrm_service import osrm_service
 from app.algorithms.tsp_solver import tsp_solver
 
 

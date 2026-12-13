@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.api.schemas import RouteRequest, RouteResponse
 
-from services.osrm_service import osrm_service
+from app.services.osrm_service import osrm_service
 from app.api.schemas import DistanceMatrixResponse
 
 

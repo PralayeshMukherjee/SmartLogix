@@ -3,8 +3,15 @@ from pydantic import BaseModel, Field
 from typing import List, Tuple
 
 
+class Coordinate(BaseModel):
+    latitude: float
+    longitude: float
+
+
+# OSRM schemas
+
 class RouteRequest(BaseModel):
-    coordinates: List[Tuple[float, float]]
+    coordinates: List[Coordinate]
 
 
 class RouteResponse(BaseModel):
@@ -13,6 +20,24 @@ class RouteResponse(BaseModel):
     duration_seconds: float
     duration_minutes: float
 
+
+class DistanceMatrixResponse(BaseModel):
+    distances_meters: List[List[float]]
+    durations_seconds: List[List[float]]
+
+
+# TSP schemas
+
+class TSPOptimizationResponse(BaseModel):
+    route_indices: List[int]
+    ordered_coordinates: List[Coordinate]
+    total_distance_meters: float
+    total_distance_km: float
+    total_duration_seconds: float
+    total_duration_minutes: float
+
+
+# Dynamic optimization schemas
 
 class DynamicDelivery(BaseModel):
     delivery_id: str
